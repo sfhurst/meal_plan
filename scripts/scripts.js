@@ -609,24 +609,251 @@ const meals = [
     sides: ["Baked Beans", "Corn on the Cob", "Green Beans"],
     addons: [],
   },
+  {
+    name: "Bolognese",
+    category: "Dinner",
+    method: "Cooktop",
+    time: "60 Minutes",
+    source: "Plan",
+    main: ["Ground Beef", "Tomatoes", "Onion"],
+    sides: ["Pasta", "Bread"],
+    addons: ["Parmesan"],
+  },
+  {
+    name: "Hachis Parmentier",
+    category: "Casserole",
+    method: "Oven",
+    time: "60 Minutes",
+    source: "Plan",
+    main: ["Ground Beef", "Mashed Potatoes"],
+    sides: [],
+    addons: ["Cheese"],
+  },
+  {
+    name: "Shepherd’s Pie",
+    category: "Casserole",
+    method: "Oven",
+    time: "60 Minutes",
+    source: "Plan",
+    main: ["Ground Meat", "Mashed Potatoes", "Vegetables"],
+    sides: [],
+    addons: [],
+  },
+  {
+    name: "15 Bean Soup",
+    category: "Dinner",
+    method: "Crockpot",
+    time: "8 Hours",
+    source: "Plan",
+    main: ["15 Bean Mix"],
+    sides: ["Cornbread"],
+    addons: ["Ham"],
+  },
+  {
+    name: "Hawaiian Roll Sliders",
+    category: "Sandwich",
+    method: "Oven",
+    time: "30 Minutes",
+    source: "Plan",
+    main: ["Hawaiian Rolls", "Meat", "Cheese"],
+    sides: ["Chips"],
+    addons: [],
+  },
+  {
+    name: "Smashed Dumplings",
+    category: "Side",
+    method: "Cooktop",
+    time: "20 Minutes",
+    source: "Plan",
+    main: ["Dumplings"],
+    sides: [],
+    addons: ["Dipping Sauce"],
+  },
+  {
+    name: "Garlic Parmesan Cabbage",
+    category: "Side",
+    method: "Oven",
+    time: "30 Minutes",
+    source: "Plan",
+    main: ["Cabbage"],
+    sides: [],
+    addons: ["Parmesan"],
+  },
+  {
+    name: "Tortellini and Italian Sausage Soup",
+    category: "Dinner",
+    method: "Cooktop",
+    time: "40 Minutes",
+    source: "Plan",
+    main: ["Tortellini", "Italian Sausage"],
+    sides: ["Bread"],
+    addons: [],
+  },
+  {
+    name: "Ditalini and Italian Sausage Soup",
+    category: "Dinner",
+    method: "Cooktop",
+    time: "40 Minutes",
+    source: "Plan",
+    main: ["Ditalini", "Italian Sausage"],
+    sides: ["Bread"],
+    addons: [],
+  },
+  {
+    name: "Zuppa Toscana Soup",
+    category: "Dinner",
+    method: "Cooktop",
+    time: "40 Minutes",
+    source: "Plan",
+    main: ["Italian Sausage", "Potatoes", "Kale"],
+    sides: ["Bread"],
+    addons: [],
+  },
+  {
+    name: "Creamy Smoked Gouda Scalloped Potatoes",
+    category: "Side",
+    method: "Oven",
+    time: "60 Minutes",
+    source: "Plan",
+    main: ["Potatoes", "Smoked Gouda"],
+    sides: [],
+    addons: [],
+  },
+  {
+    name: "Chili Cheese Potato Skillet",
+    category: "Dinner",
+    method: "Cooktop",
+    time: "30 Minutes",
+    source: "Plan",
+    main: ["Potatoes", "Chili"],
+    sides: [],
+    addons: ["Cheese"],
+  },
+  {
+    name: "Homemade Potato Soup",
+    category: "Dinner",
+    method: "Cooktop",
+    time: "40 Minutes",
+    source: "Plan",
+    main: ["Potatoes"],
+    sides: ["Bread"],
+    addons: ["Bacon", "Cheese"],
+  },
+  {
+    name: "White Chili",
+    category: "Dinner",
+    method: "Crockpot",
+    time: "6 Hours",
+    source: "Plan",
+    main: ["Chicken", "White Beans"],
+    sides: ["Cornbread"],
+    addons: [],
+  },
+  {
+    name: "Mexican Potato Soup",
+    category: "Dinner",
+    method: "Cooktop",
+    time: "40 Minutes",
+    source: "Plan",
+    main: ["Potatoes"],
+    sides: ["Tortillas"],
+    addons: ["Cheese"],
+  },
+  {
+    name: "Baked Spaghetti",
+    category: "Casserole",
+    method: "Oven",
+    time: "45 Minutes",
+    source: "Plan",
+    main: ["Spaghetti", "Meat Sauce"],
+    sides: ["Bread"],
+    addons: ["Cheese"],
+  },
+  {
+    name: "French Onion Soup",
+    category: "Dinner",
+    method: "Cooktop",
+    time: "60 Minutes",
+    source: "Plan",
+    main: ["Onions"],
+    sides: ["Bread"],
+    addons: ["Gruyere"],
+  },
+  {
+    name: "Burrito Bowls",
+    category: "Dinner",
+    method: "Cooktop",
+    time: "30 Minutes",
+    source: "Plan",
+    main: ["Rice", "Protein"],
+    sides: [],
+    addons: ["Salsa", "Cheese"],
+  },
+  {
+    name: "Crockpot Chicken Pot Pie",
+    category: "Dinner",
+    method: "Crockpot",
+    time: "6 Hours",
+    source: "Plan",
+    main: ["Chicken", "Vegetables"],
+    sides: ["Biscuits"],
+    addons: [],
+  },
+  {
+    name: "Pot Roast",
+    category: "Dinner",
+    method: "Crockpot",
+    time: "8 Hours",
+    source: "Plan",
+    main: ["Chuck Roast", "Potatoes", "Carrots"],
+    sides: ["Rolls"],
+    addons: [],
+  },
+  {
+    name: "Chicken Caesar Wraps",
+    category: "Sandwich",
+    method: "Cooktop",
+    time: "20 Minutes",
+    source: "Plan",
+    main: ["Chicken", "Tortillas"],
+    sides: ["Chips"],
+    addons: [],
+  },
+  {
+    name: "Breakfast Burritos",
+    category: "Breakfast",
+    method: "Griddle",
+    time: "30 Minutes",
+    source: "Plan",
+    main: ["Eggs", "Tortillas"],
+    sides: [],
+    addons: ["Cheese", "Sausage"],
+  },
 ];
 
 function getRandomMeals(list, count) {
   return [...list].sort(() => Math.random() - 0.5).slice(0, count);
 }
-const selectedMeals = getRandomMeals(meals, 5);
 const container = document.getElementById("meals");
-selectedMeals.forEach(meal => {
-  const div = document.createElement("div");
-  div.className = "meal";
-  div.innerHTML = `
+function renderMeals() {
+  container.innerHTML = "";
+  const selectedMeals = getRandomMeals(meals, 5);
+  selectedMeals.forEach(meal => {
+    const div = document.createElement("div");
+    div.className = "meal";
+    div.innerHTML = `
 <h2>${meal.name}</h2>
 <div><strong>Category:</strong> ${meal.category}</div>
 <div><strong>Method:</strong> ${meal.method}</div>
 <div><strong>Time:</strong> ${meal.time}</div>
 <div><strong>Main:</strong> ${meal.main.join(", ")}</div>
-   ${meal.sides.length ? `<div><strong>Sides:</strong> ${meal.sides.join(", ")}</div>` : ""}
-   ${meal.addons.length ? `<div><strong>Add-ons:</strong> ${meal.addons.join(", ")}</div>` : ""}
- `;
-  container.appendChild(div);
-});
+     ${meal.sides.length ? `<div><strong>Sides:</strong> ${meal.sides.join(", ")}</div>` : ""}
+     ${meal.addons.length ? `<div><strong>Add-ons:</strong> ${meal.addons.join(", ")}</div>` : ""}
+   `;
+    container.appendChild(div);
+  });
+}
+// initial load
+renderMeals();
+// double-click anywhere on the page to refresh
+document.addEventListener("dblclick", renderMeals);
