@@ -597,3 +597,28 @@ h1 {
   .editor-picker-grid{grid-template-columns:1fr 1fr}
   .meal-edit-card{border-radius:14px}
 }
+
+/* Prevent accidental long-press text selection outside editable fields. */
+body,
+button,
+summary,
+label,
+.meal-card,
+.overview-item,
+.master-row,
+.shopping-row,
+.editor-list-item,
+.editor-header,
+.picker-option {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
