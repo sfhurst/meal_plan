@@ -38,12 +38,7 @@
         <button class="subnav-button" data-grocery-view="master" type="button">Master List</button>
       </div>
       <section id="shopping-panel">
-        <div class="shopping-heading"><h2>Shopping List</h2><strong id="shopping-progress">0 / 0 remaining</strong></div>
-        <section class="manual-card">
-          <label for="manual-input">Add oddball items</label>
-          <textarea id="manual-input" rows="3" placeholder="One item per line"></textarea>
-          <button class="button button-primary" id="add-manual-button" type="button">Add to List</button>
-        </section>
+        <div class="shopping-heading"><h2>Shopping List</h2><strong id="shopping-progress">0 / 0 completed</strong></div>
         <div class="shopping-actions"><button class="text-button" id="clear-checked-button" type="button">Clear checked items</button></div>
         <div id="shopping-sections"></div>
       </section>
@@ -51,10 +46,88 @@
         <label class="search-label" for="master-search">Find groceries</label>
         <input class="search-input" id="master-search" type="search" placeholder="Search master list" autocomplete="off" />
         <p class="master-help">Tap an item to add or remove it from the Shopping List.</p>
+        <section class="manual-card">
+          <label for="manual-input">Add oddball items</label>
+          <textarea id="manual-input" rows="3" placeholder="One item per line"></textarea>
+          <button class="button button-primary" id="add-manual-button" type="button">Add to List</button>
+        </section>
         <div id="master-sections"></div>
       </section>
     </section>
   </main>
+  <dialog class="meal-picker" id="meal-picker" aria-labelledby="meal-picker-title">
+    <div class="meal-picker-header">
+      <h2 id="meal-picker-title">Choose a Meal</h2>
+      <p>Tap a meal to place it in this slot and lock it.</p>
+    </div>
+    <div class="meal-picker-list" id="meal-picker-list"></div>
+  </dialog>
+
+  <dialog class="data-editor" id="meal-editor-dialog" aria-labelledby="meal-editor-title">
+    <section class="editor-shell">
+      <header class="editor-header">
+        <div><p class="eyebrow">Browser draft</p><h2 id="meal-editor-title">Meal Editor</h2></div>
+        <button class="editor-close" data-close-editor="meal" type="button" aria-label="Close meal editor">×</button>
+      </header>
+      <div id="meal-editor-selector" class="editor-selector">
+        <button class="button button-primary editor-add" id="add-meal-button" type="button">Add Meal</button>
+        <div class="editor-list" id="meal-editor-list"></div>
+        <button class="button button-secondary hold-export" id="export-meals-button" type="button">Hold 3 Seconds to Export meals.js</button>
+      </div>
+      <form id="meal-editor-form" class="meal-edit-card" hidden>
+        <label class="editor-name-label">Meal name<input id="edit-meal-name" required /></label>
+        <div class="editor-picker-grid">
+          <button class="editor-value" data-meal-field="category" type="button"><small>Category</small><strong id="edit-meal-category"></strong></button>
+          <button class="editor-value" data-meal-field="method" type="button"><small>Method</small><strong id="edit-meal-method"></strong></button>
+          <button class="editor-value" data-meal-field="time" type="button"><small>Time</small><strong id="edit-meal-time"></strong></button>
+          <button class="editor-value" data-meal-field="source" type="button"><small>Source</small><strong id="edit-meal-source"></strong></button>
+        </div>
+        <label>Main<textarea id="edit-meal-main" rows="3" placeholder="One item per line"></textarea></label>
+        <label>Sides<textarea id="edit-meal-sides" rows="3" placeholder="One item per line"></textarea></label>
+        <label>Add-ons<textarea id="edit-meal-addons" rows="3" placeholder="One item per line"></textarea></label>
+        <label>Shopping list<textarea id="edit-meal-shopping" rows="7" placeholder="One grocery item per line"></textarea></label>
+        <div class="autocomplete-list" id="grocery-suggestions" hidden></div>
+        <label>Notes / Recipe<textarea id="edit-meal-notes" rows="9" placeholder="Optional recipe or special notes"></textarea></label>
+        <div class="editor-form-actions">
+          <button class="button button-primary" type="submit">Save Meal</button>
+          <button class="button button-secondary" id="back-to-meals-button" type="button">Back to Meals</button>
+          <button class="danger-button" id="delete-meal-button" type="button">Delete Meal</button>
+        </div>
+      </form>
+    </section>
+  </dialog>
+
+  <dialog class="data-editor" id="grocery-editor-dialog" aria-labelledby="grocery-editor-title">
+    <section class="editor-shell">
+      <header class="editor-header">
+        <div><p class="eyebrow">Browser draft</p><h2 id="grocery-editor-title">Master List Editor</h2></div>
+        <button class="editor-close" data-close-editor="grocery" type="button" aria-label="Close grocery editor">×</button>
+      </header>
+      <button class="button button-primary editor-add" id="add-grocery-button" type="button">Add Grocery Item</button>
+      <div id="grocery-editor-sections"></div>
+      <button class="button button-secondary hold-export" id="export-groceries-button" type="button">Hold 3 Seconds to Export groceries.js</button>
+    </section>
+  </dialog>
+
+  <dialog class="small-picker" id="value-picker" aria-labelledby="value-picker-title">
+    <h2 id="value-picker-title">Choose Value</h2><div id="value-picker-options"></div>
+  </dialog>
+
+  <dialog class="small-picker" id="grocery-item-editor" aria-labelledby="grocery-item-editor-title">
+    <form id="grocery-item-form">
+      <h2 id="grocery-item-editor-title">Grocery Item</h2>
+      <label>Name<input id="edit-grocery-name" required /></label>
+      <label>Section<select id="edit-grocery-section"></select></label>
+      <div class="editor-form-actions">
+        <button class="button button-primary" type="submit">Save Item</button>
+        <button class="button button-secondary" id="cancel-grocery-edit" type="button">Back</button>
+        <button class="danger-button" id="delete-grocery-button" type="button">Delete Item</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="scripts/meals.js"></script>
+  <script src="scripts/groceries.js"></script>
   <script src="scripts/scripts.js"></script>
 </body>
 </html>
