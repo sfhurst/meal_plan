@@ -1,27 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Meal Planner</title>
-    <link rel="icon" href="./media/logo-rings-only-dark.png" />
-    <link rel="stylesheet" href="styles/styles.css" />
-    <style>
-      body {
-        font-family: system-ui, sans-serif;
-      }
-      .meal {
-        border-bottom: 1px solid #ccc;
-        margin-bottom: 12px;
-        padding-bottom: 12px;
-      }
-      h2 {
-        margin: 0 0 4px 0;
-      }
-    </style>
-  </head>
-  <body>
-    <h1>Five Random Meals</h1>
-    <div id="meals"></div>
-    <script src="scripts/scripts.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f1e8" />
+  <title>Meal Planner</title>
+  <link rel="icon" href="./media/logo-rings-only-dark.png" />
+  <link rel="stylesheet" href="styles/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <nav class="site-nav" aria-label="Main pages">
+      <button class="nav-button is-active" data-page="plan" type="button">Meal Plan</button>
+      <button class="nav-button" data-page="grocery" type="button">Grocery List</button>
+    </nav>
+    <header class="app-header">
+      <div><p class="eyebrow">Dinner made easier</p><h1 id="page-title">Meal Planner</h1><p class="intro" id="page-intro">Lock the meals you want. Reroll everything else.</p></div>
+      <div class="plan-count" aria-live="polite"><strong id="locked-count">0</strong><span>locked</span></div>
+    </header>
+
+    <section id="meal-plan-page">
+      <section class="plan-overview" aria-labelledby="plan-overview-title">
+        <div class="overview-heading"><h2 id="plan-overview-title">This Plan</h2><span>Tap a lock to keep a meal</span></div>
+        <ol class="overview-list" id="plan-overview"></ol>
+      </section>
+      <section class="toolbar" aria-label="Plan controls">
+        <button class="button button-primary" id="reroll-button" type="button">Reroll Unlocked</button>
+        <button class="button button-secondary" id="new-plan-button" type="button">New Plan</button>
+      </section>
+      <p class="save-status" id="save-status" aria-live="polite">Your current plan is saved on this device.</p>
+      <section class="meal-grid" id="meals" aria-label="Current meal plan"></section>
+    </section>
+
+    <section id="grocery-page" hidden>
+      <div class="subnav" role="tablist" aria-label="Grocery views">
+        <button class="subnav-button is-active" data-grocery-view="shopping" type="button">Shopping List</button>
+        <button class="subnav-button" data-grocery-view="master" type="button">Master List</button>
+      </div>
+      <section id="shopping-panel">
+        <div class="shopping-heading"><h2>Shopping List</h2><strong id="shopping-progress">0 / 0 remaining</strong></div>
+        <section class="manual-card">
+          <label for="manual-input">Add oddball items</label>
+          <textarea id="manual-input" rows="3" placeholder="One item per line"></textarea>
+          <button class="button button-primary" id="add-manual-button" type="button">Add to List</button>
+        </section>
+        <div class="shopping-actions"><button class="text-button" id="clear-checked-button" type="button">Clear checked items</button></div>
+        <div id="shopping-sections"></div>
+      </section>
+      <section id="master-panel" hidden>
+        <label class="search-label" for="master-search">Find groceries</label>
+        <input class="search-input" id="master-search" type="search" placeholder="Search master list" autocomplete="off" />
+        <p class="master-help">Tap an item to add or remove it from the Shopping List.</p>
+        <div id="master-sections"></div>
+      </section>
+    </section>
+  </main>
+  <script src="scripts/scripts.js"></script>
+</body>
 </html>
