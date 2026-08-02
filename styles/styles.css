@@ -583,6 +583,17 @@ h1 {
 #value-picker-options { display:grid; gap:.5rem; }
 .value-picker-option { min-height:3rem; border:1px solid var(--border); border-radius:12px; background:#fff; font:inherit; font-weight:750; }
 #grocery-editor-sections .grocery-items { padding:.45rem; }
+
+.grocery-usage { padding:.8rem; border:1px solid var(--border); border-radius:12px; background:var(--accent-soft); }
+.grocery-usage h3 { margin:0 0 .45rem; font-size:1rem; }
+.grocery-usage ul { margin:.3rem 0 0; padding-left:1.2rem; line-height:1.45; }
+.grocery-usage li + li { margin-top:.2rem; }
 .hold-export.is-holding { box-shadow:inset 0 0 0 999px rgba(92,111,72,.16); }
 .editor-status { color:var(--muted); text-align:center; font-size:.9rem; }
-@media(max-width:620px){ .data-editor{width:100vw;max-height:100vh;height:100vh;border-radius:0}.editor-picker-grid{grid-template-columns:1fr 1fr}.meal-edit-card{border-radius:14px} }
+@media(max-width:620px){
+  .data-editor { position:fixed; inset:0; width:100vw; max-width:none; height:100dvh; max-height:100dvh; margin:0; border-radius:0; overflow:auto; }
+  .editor-shell { min-height:100%; padding:calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom)); }
+  .editor-header { top:0; margin:calc(-1rem - env(safe-area-inset-top)) -1rem 1rem; padding:calc(1rem + env(safe-area-inset-top)) 1rem 1rem; }
+  .editor-picker-grid{grid-template-columns:1fr 1fr}
+  .meal-edit-card{border-radius:14px}
+}

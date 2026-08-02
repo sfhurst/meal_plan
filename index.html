@@ -118,6 +118,10 @@
       <h2 id="grocery-item-editor-title">Grocery Item</h2>
       <label>Name<input id="edit-grocery-name" required /></label>
       <label>Section<select id="edit-grocery-section"></select></label>
+      <section class="grocery-usage" id="grocery-item-usage" hidden>
+        <h3 id="grocery-item-usage-title">Used by meals</h3>
+        <ul id="grocery-item-usage-list"></ul>
+      </section>
       <div class="editor-form-actions">
         <button class="button button-primary" type="submit">Save Item</button>
         <button class="button button-secondary" id="cancel-grocery-edit" type="button">Back</button>

@@ -429,7 +429,20 @@ function renderGroceryEditor(){
   SECTION_ORDER.forEach(section=>{const items=(MASTER_GROCERIES[section]||[]).slice().sort((a,b)=>a.localeCompare(b));const d=document.createElement("details");d.className="grocery-section";const sum=document.createElement("summary");sum.innerHTML=`<span>${section}</span><span class="section-count">${items.length}</span>`;const list=document.createElement("div");list.className="grocery-items";items.forEach(name=>{const b=document.createElement("button");b.type="button";b.className="grocery-edit-row";b.textContent=name;b.onclick=()=>openGroceryEdit(section,name);list.append(b);});d.append(sum,list);d.addEventListener("toggle",()=>{if(d.open){d.parentElement.querySelectorAll("details").forEach(o=>{if(o!==d)o.open=false;});anchorOpenedSection(d);}});frag.append(d);});
   editor.grocerySections.replaceChildren(frag);
 }
-function openGroceryEdit(section,name){editingGrocery=name?{section,name}:null;document.getElementById("edit-grocery-name").value=name||"";document.getElementById("edit-grocery-section").value=section||SECTION_ORDER[0];document.getElementById("delete-grocery-button").hidden=!name;editor.groceryItemDialog.showModal();}
+function mealsUsingGrocery(name){
+  const target=slugify(name);
+  return meals.filter(meal=>(meal.shopping_list||[]).some(item=>slugify(item)===target)).map(meal=>meal.name).sort((a,b)=>a.localeCompare(b));
+}
+function renderGroceryUsage(name){
+  const box=document.getElementById("grocery-item-usage"), title=document.getElementById("grocery-item-usage-title"), list=document.getElementById("grocery-item-usage-list");
+  const usedBy=name?mealsUsingGrocery(name):[];
+  box.hidden=!name;
+  if(!name)return;
+  title.textContent=usedBy.length?`Used by ${usedBy.length} meal${usedBy.length===1?"":"s"}`:"Not used by any meals";
+  list.replaceChildren(...usedBy.map(mealName=>{const li=document.createElement("li");li.textContent=mealName;return li;}));
+  list.hidden=!usedBy.length;
+}
+function openGroceryEdit(section,name){editingGrocery=name?{section,name}:null;document.getElementById("edit-grocery-name").value=name||"";document.getElementById("edit-grocery-section").value=section||SECTION_ORDER[0];document.getElementById("delete-grocery-button").hidden=!name;renderGroceryUsage(name);editor.groceryItemDialog.showModal();}
 editor.addGrocery.onclick=()=>openGroceryEdit(SECTION_ORDER[0],"");
 editor.groceryItemForm.addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("edit-grocery-name").value.trim(),section=document.getElementById("edit-grocery-section").value;if(!name)return;if(editingGrocery)MASTER_GROCERIES[editingGrocery.section]=MASTER_GROCERIES[editingGrocery.section].filter(x=>x!==editingGrocery.name);MASTER_GROCERIES[section] ||= [];if(!MASTER_GROCERIES[section].some(x=>x.toLowerCase()===name.toLowerCase()))MASTER_GROCERIES[section].push(name);saveGroceryDraft();rebuildDataIndexes();editor.groceryItemDialog.close();renderGroceryEditor();});
 document.getElementById("cancel-grocery-edit").onclick=()=>editor.groceryItemDialog.close();
