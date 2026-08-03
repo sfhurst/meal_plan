@@ -121,8 +121,18 @@ function startNewPlan() {
   plan = createPlan(); grocery = { selected: [], manual: [], checked: {}, excluded: [] };
   savePlan("A new plan was created. The shopping list was cleared."); saveGrocery(); renderAll();
 }
+function restoreMealShoppingItems(mealId) {
+  const meal = mealById.get(mealId);
+  if (!meal) return;
+  const needed = new Set(meal.shoppingListIds);
+  grocery.excluded = grocery.excluded.filter(id => !needed.has(id));
+  needed.forEach(id => delete grocery.checked[id]);
+  saveGrocery();
+}
+
 function toggleLock(index) {
   plan[index].locked = !plan[index].locked;
+  if (plan[index].locked) restoreMealShoppingItems(plan[index].mealId);
   savePlan(`${mealById.get(plan[index].mealId).name} ${plan[index].locked ? "locked" : "unlocked"}.`);
   renderAll();
 }
@@ -184,6 +194,7 @@ function openMealPicker(index) {
 function chooseMeal(mealId) {
   if (pickerSlotIndex === null || !plan[pickerSlotIndex]) return;
   plan[pickerSlotIndex] = { mealId, locked: true };
+  restoreMealShoppingItems(mealId);
   savePlan();
   renderAll();
   elements.mealPicker.close();
